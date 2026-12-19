@@ -8,6 +8,27 @@ body.studio { background: var(--canvas); }
 .lang a { padding: 6px 9px; border-radius: 999px; font: 600 11.5px/1 var(--font-mono); color: var(--on-dark-faint); text-decoration: none; }
 .lang a[aria-current="true"] { background: #fff; color: var(--ink); }
 .nav-cta { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.owner-entry {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 44px; min-height: 44px; padding: 0 15px; gap: 6px; border-radius: 999px;
+  background: var(--amber); color: var(--ink); font: 700 14px/1 var(--font-body);
+  text-decoration: none; white-space: nowrap;
+}
+a.owner-entry:hover { background: #ffda80; }
+.owner-entry:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.owner-entry[aria-disabled] { cursor: default; }
+.pill-nav:has(.owner-entry) .brand { min-height: 44px; }
+.pill-nav:has(.owner-entry) .lang { padding: 0; }
+.pill-nav:has(.owner-entry) .lang a {
+  display: grid; place-items: center; min-width: 44px; min-height: 44px;
+  padding: 0; border: 4px solid transparent; background-clip: padding-box;
+}
+.pill-nav:has(.owner-entry) .lang a[aria-current="false"] { color: var(--on-dark); }
+@media (max-width: 360px) {
+  .pill-nav:has(.owner-entry) { padding-left: 9px; gap: 6px; }
+  .pill-nav:has(.owner-entry) .brand { gap: 5px; font-size: 14px; }
+  .owner-entry { padding: 0 10px; gap: 4px; font-size: 13px; }
+}
 
 /* ---------- Первый экран: сплит ---------- */
 .hero { position: relative; min-height: min(100svh, 860px); display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); background: var(--obsidian); color: var(--on-dark); overflow: hidden; isolation: isolate; }
