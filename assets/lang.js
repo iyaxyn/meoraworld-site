@@ -7,5 +7,5 @@
     var l = String(langs[i]).slice(0, 2).toLowerCase();
     if (l === 'ru' || l === 'en') { hit = l; break; }
   }
-  location.replace('/' + hit + '/');
+  location.replace(hit + '/index.html'); // относительно: работает и с диска (file://), и на хостинге
 }());
