@@ -81,7 +81,7 @@ const D = JSON.parse($('#game-data').textContent);
 const stage = $('.stage'), frame = $('.game'), go = $('.cover .go'), text = $('.cover .go .t'), next = $('.next');
 const light = !!navigator.connection?.saveData;
 const app = $('.hud .app'), apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-if (app && apple) app.href = app.dataset.phone;
+if (app && apple) { app.href = app.dataset.phone; app.querySelector('span').textContent = app.dataset.get; }
 else if (/Android/i.test(navigator.userAgent)) for (const x of [app, $('.phone')]) x?.remove();
 const saved = key => { try { return localStorage.getItem(key); } catch { return null; } };
 const played = n => [n.key, ...(n.was || [])].some(k => k && saved(k) !== null); // was — прежние ключи: сохранение переезжает уже в новой сборке
