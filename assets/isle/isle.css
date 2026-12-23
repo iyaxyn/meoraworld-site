@@ -1,0 +1,162 @@
+/* Главная студии: слева чёрная колонка, она едет; справа остров в той же темноте, он стоит на месте и поворачивается. Токены — meora.css, шапка и кнопки — studio.css. */
+html { background: var(--obsidian); overflow-anchor: none; scroll-padding: 100px 0 24px; }   /* фокус с клавиатуры не прячется под шапку и остров */
+body.isle { background: var(--obsidian); color: var(--on-dark); overflow-x: clip; --pad: max(var(--gutter), env(safe-area-inset-left) + 6px, (100vw - 1560px) / 2); --wide: min(41vw, 620px); }
+.stage { --tall: 0; position: fixed; inset: 0 0 0 34vw; z-index: 0; background: #0a0a0d; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.9s var(--ease); touch-action: pan-y; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.live .stage canvas { opacity: 1; }
+/* картинки: первая стоит до живого острова, остальные — вместо него (page.js кладёт их точно на его место) */
+.still { position: absolute; inset: 0; overflow: hidden; }
+.still img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 0.7s var(--ease); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent); mask-composite: intersect; }
+.still.on img { opacity: 1; }
+.live .still { visibility: hidden; transition: visibility 0s 1s; }
+.flat .stage canvas { display: none; }
+/* край острова тает в чёрном колонки: тот же цвет, без шва */
+.stage::after { content: ""; position: absolute; inset: 0 0 0 -2px; pointer-events: none; background: linear-gradient(90deg, #0a0a0d 0, rgba(10, 10, 13, 0.92) 5%, rgba(10, 10, 13, 0.6) 14%, rgba(10, 10, 13, 0.24) 24%, rgba(10, 10, 13, 0) 36%); }
+
+/* шапка: разделы те же, что в колонке; подсветка едет между ними вместе с прокруткой */
+.isle .pill-nav { position: relative; }
+.isle .pill-nav > *, .isle .nav-links a { position: relative; z-index: 1; }
+.isle .nav-links { position: static; }
+.isle .nav-links a { transition: color 0.25s; white-space: nowrap; }
+.isle .nav-links a[aria-current] { color: #fff; }
+.isle .nav-links a:hover { background: none; }
+.isle .pill-nav > .thumb { position: absolute; z-index: 0; left: 0; top: 50%; width: 0; height: 40px; margin-top: -20px; border-radius: 999px; background: rgba(255, 255, 255, 0.13); pointer-events: none; }
+
+/* колонка: разделы идут плотно, соседний приглушён, у шапки текст гаснет */
+.isle .col::before { content: ""; position: fixed; z-index: 2; inset: 0 auto auto 0; width: calc(var(--pad) + var(--wide)); height: 118px; pointer-events: none; background: linear-gradient(180deg, #0a0a0d 0, #0a0a0d 66px, rgba(10, 10, 13, 0.72) 88px, rgba(10, 10, 13, 0) 118px); -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent); mask-image: linear-gradient(90deg, #000 86%, transparent); }
+.col { position: relative; z-index: 1; width: calc(var(--pad) + var(--wide)); padding-left: var(--pad); pointer-events: none; }
+.col a, .col button, .card { pointer-events: auto; }
+.stop { padding: 0 0 clamp(120px, 21svh, 230px); }
+.stop:first-child { min-height: 100svh; padding: 0; display: flex; align-items: center; }
+.stop:last-child { padding-bottom: 44px; }
+.js .stop:focus-within { opacity: 1 !important; }   /* силу раздела ведёт page.js вместе с прокруткой */
+.stop:focus { outline: none; }
+.text { width: 100%; }
+.stop h1, .stop h2 { font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; font-size: clamp(38px, 4.4vw, 72px); }
+.stop h1 .accent { display: block; }
+.stop h2 { font-size: clamp(36px, 3.9vw, 62px); }
+.eyebrow { color: var(--on-dark-faint); }
+.eyebrow + h1, .status + h2 { margin-top: 14px; }
+.stop .lede { margin-top: 20px; max-width: 31em; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.55; color: var(--on-dark-muted); }
+.go { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* карточки игр: раскрыта одна, в ней картинка вырастает, а остальные свёрнуты до картинки и имени */
+.cards { --thumb: 64px; --open: clamp(150px, 34cqw, 206px); --gap: 16px; --in: 10px; --sub: 12px; container-type: inline-size; display: grid; gap: 10px; margin-top: 26px; }
+.card { position: relative; display: grid; grid-template: auto 1fr / var(--thumb) minmax(0, 1fr); column-gap: var(--gap); padding: var(--in); border: 1px solid var(--line-dark); border-radius: 24px; background: rgba(20, 20, 26, 0.6); transition: grid-template-columns 0.55s var(--slide), background 0.4s, border-color 0.4s; --slide: cubic-bezier(0.2, 0.85, 0.25, 1); }
+.card.on { grid-template-columns: var(--open) minmax(0, 1fr); background: rgba(30, 30, 38, 0.78); border-color: var(--line-dark-strong); }
+.card:not(.on):hover { background: rgba(38, 38, 48, 0.78); border-color: var(--line-dark-strong); }
+.pic { position: relative; grid-row: 1 / 3; min-height: var(--thumb); overflow: hidden; border-radius: 15px; background: #1c1c24; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.4s; }
+.pic .tall { opacity: 0; }
+.card.on .pic .tall { opacity: 1; }
+.card h3 { display: flex; min-width: 0; }
+.head { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(var(--thumb) / 2 - 0.57em) 0 var(--sub); text-align: left; font: 700 clamp(19px, 1.7vw, 24px)/1.14 var(--font-display); letter-spacing: -0.02em; color: inherit; }
+.head::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 14px 5px 0; border: solid var(--on-dark-faint); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: opacity 0.3s; }
+.card.on .head::after { opacity: 0; }
+.card:not(.on) .head::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.head:focus-visible { outline: none; }
+.card:has(.head:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.more { align-self: start; display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.55s var(--slide), visibility 0s 0.55s; }
+.card.on .more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.55s var(--slide), visibility 0s; }
+.more > div { min-height: 0; overflow: hidden; }
+.in { width: calc(100cqw - var(--open) - var(--gap) - 2 * var(--in) - 2px); padding: 0 10px 8px 0; opacity: 0; transition: opacity 0.25s; }
+.card.on .in { opacity: 1; transition: opacity 0.4s 0.16s; }
+.now .card, .now .card * { transition: none !important; }
+.hook { text-wrap: balance; font: 650 clamp(15.5px, 1.25vw, 17.5px)/1.34 var(--font-display); letter-spacing: -0.005em; color: var(--on-dark); }
+.tells { text-wrap: pretty; margin-top: 8px; font-size: 14.5px; line-height: 1.48; color: var(--on-dark-muted); }
+.nums { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--on-dark-muted); }
+.nums b { font: 750 20px/1 var(--font-display); letter-spacing: -0.02em; color: var(--on-dark); }
+.acts { display: flex; gap: 8px; }
+.play, .app { margin-top: 16px; }
+.play { gap: 8px; min-width: 9em; }
+.play svg { width: 18px; height: 18px; margin-left: -4px; fill: currentColor; }
+
+.facts { list-style: none; margin: 30px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line-dark); display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px 28px; }
+.facts li { display: flex; flex-direction: column; gap: 4px; }
+.facts b { font: 750 clamp(22px, 2vw, 28px)/1 var(--font-display); letter-spacing: -0.02em; }
+.facts span { max-width: 8em; font: 500 clamp(12px, 0.82vw, 15px)/1.3 var(--font-mono); color: var(--on-dark-faint); }
+.news-now { list-style: none; margin: 6px 0 0; padding: 0; }
+.news-now li + li { border-top: 1px solid var(--line-dark); }
+.news-now a, .news-now span { display: grid; grid-template-columns: 7.6em minmax(0, 1fr); align-items: baseline; gap: 4px 12px; padding: 12px 0; color: var(--on-dark); text-decoration: none; }
+.news-now time { font: 500 12.5px/1.3 var(--font-mono); color: var(--on-dark-faint); }
+.news-now b { font: 600 15.5px/1.35 var(--font-body); text-wrap: pretty; }
+.news-now a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.who { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+.who img { width: 64px; height: 64px; border-radius: 50%; }
+.who b { display: block; font: 700 19px/1.2 var(--font-display); }
+.who span { color: var(--on-dark-muted); font-size: 14.5px; }
+.text > .eyebrow:not(:first-child) { margin-top: 24px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pills a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px 0 12px; border: 1px solid var(--line-dark-strong); border-radius: 999px; font: 600 14px/1 var(--font-body); text-decoration: none; }
+.pills svg { width: 17px; height: 17px; fill: currentColor; }
+.col footer { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line-dark); font-size: 14px; color: var(--on-dark-muted); }
+.col footer a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+.col footer small { width: 100%; padding-top: 6px; color: var(--on-dark-faint); }
+
+/* Телефон и iPad стоя: остров держится в верхней половине, колонка едет под ним и гаснет у его нижнего края */
+.short { display: none; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px) and (min-height: 521px) {
+  html { scroll-padding-top: calc(48svh + 26px); }
+  body.isle { --top: 48svh; }
+  .stage { --tall: 1; inset: 0 0 auto; height: var(--top); z-index: 2; }
+  .stage::after { inset: 0 0 -18px; background: linear-gradient(0deg, rgba(10, 10, 13, 0) 0, #0a0a0d 18px, rgba(10, 10, 13, 0.86) 34px, rgba(10, 10, 13, 0.46) 68px, rgba(10, 10, 13, 0.14) 110px, rgba(10, 10, 13, 0) 150px); }
+  .col { width: auto; padding: calc(var(--top) + 16px) max(18px, calc((100vw - 620px) / 2)) 0; }
+  .isle .col::before { display: none; }
+  .stop, .stop:first-child { display: block; min-height: 0; padding: 0 0 clamp(64px, 11svh, 110px); }
+  .stop:last-child { min-height: calc(100svh - var(--top) - 16px); padding: 0 0 36px; }
+  .stop h1, .stop h2 { font-size: clamp(32px, 9.4vw, 60px); }
+  .stop h2 { font-size: clamp(29px, 8.3vw, 52px); }
+  .stop:first-child .eyebrow, #games .status, #books .status { display: none; }
+  .stop h1, .stop h2 { margin-top: 0; }
+  .stop .lede { margin-top: 12px; font-size: clamp(15.5px, 4.1vw, 20px); line-height: 1.42; }
+  .go { margin-top: 18px; }
+  .cards { --open: clamp(104px, 33cqw, 220px); --gap: 12px; --in: 8px; --thumb: 56px; --sub: 7px; gap: 8px; margin-top: 14px; }
+  .card { border-radius: 20px; }
+  .pic { border-radius: 13px; }
+  .head { font-size: clamp(18px, 4.9vw, 26px); }
+  .in { padding-bottom: 4px; }
+  .hook { font-size: clamp(14.5px, 3.8vw, 19px); line-height: 1.3; }
+  .tells { margin-top: 6px; font-size: clamp(13.5px, 3.5vw, 17px); line-height: 1.4; }
+  .nums { margin-top: 9px; gap: 2px 14px; font-size: 13.5px; }
+  .nums b { font-size: 17px; }
+  .play, .app { margin-top: 10px; min-height: 44px; }
+  .facts { grid-template-columns: repeat(4, 1fr); gap: 8px 12px; margin-top: 20px; padding-top: 14px; }
+}
+/* Телефон на боку и низкое окно: остров справа, как на компьютере, колонка плотная, и «Играть» видно сразу */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  html { scroll-padding-top: 72px; }
+  body.isle { --wide: clamp(270px, 43vw, 400px); }
+  .isle .col::before { height: 82px; background: linear-gradient(180deg, #0a0a0d 0, #0a0a0d 44px, rgba(10, 10, 13, 0.72) 62px, rgba(10, 10, 13, 0) 82px); }
+  .stop { padding-bottom: 96px; }
+  .stop:first-child { padding-top: 62px; }
+  .stop:first-child .eyebrow, #games .status, #books .status { display: none; }
+  .stop h1, .stop h2 { margin-top: 0; font-size: clamp(27px, 3.7vw, 34px); }
+  .stop .lede { margin-top: 10px; font-size: 15px; line-height: 1.42; }
+  .go { margin-top: 14px; gap: 8px; }
+  .go .btn { padding-inline: 16px; }
+  .cards { --open: clamp(92px, 33cqw, 120px); --gap: 12px; --in: 8px; --thumb: 48px; --sub: 5px; gap: 8px; margin-top: 12px; }
+  .card { border-radius: 18px; }
+  .pic { border-radius: 11px; }
+  .head { font-size: 18px; }
+  .in { padding-bottom: 2px; }
+  .hook { font-size: 14.5px; line-height: 1.28; }
+  .nums { margin-top: 7px; gap: 2px 14px; font-size: 13px; }
+  .nums b { font-size: 16px; }
+  .play, .app { margin-top: 9px; min-height: 44px; }
+  .facts { gap: 8px 16px; margin-top: 16px; padding-top: 12px; }
+  .who { margin-top: 14px; }
+  .tells, .long { display: none; }
+  .short { display: inline; }
+}
+@media (max-width: 480px) { .long, .tells { display: none; } .short { display: inline; } }
+@media (max-width: 480px), (max-height: 520px) and (min-aspect-ratio: 1/1) { .news-now a, .news-now span { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 10px 0 11px; } }
+/* рядом с «Играть» встаёт «iPhone», и обе остаются в одной строке; на самом узком телефоне ссылка есть на странице игры */
+@media (max-width: 480px), (max-height: 520px) and (min-aspect-ratio: 1/1) { .acts:has(.app) .btn { padding-inline: 14px; } .acts:has(.app) .play { min-width: 7em; } }
+@media (max-width: 359px) { .app { display: none; } }
+@media (max-width: 359px) { .facts { column-gap: 8px; } .facts span { font-size: 11px; letter-spacing: -0.03em; } .go { gap: 8px; } .go .btn { padding-inline: 16px; } }
+@media (max-aspect-ratio: 1/1) and (max-width: 760px) and (max-height: 600px) { html { scroll-padding-top: calc(43svh + 26px); } body.isle { --top: 43svh; } .stop h1 { font-size: 30px; } .stop h2 { font-size: 27px; } .stop .lede { margin-top: 9px; font-size: 15px; line-height: 1.38; } .go { margin-top: 13px; } .tells { display: none; } }
+/* самые маленькие экраны: обе игры и «Играть» помещаются сразу, числа — на странице игры */
+@media (max-width: 359px) and (max-height: 600px) { html { scroll-padding-top: calc(39svh + 22px); } body.isle { --top: 39svh; } #games .nums { display: none; } .cards { margin-top: 10px; } }
+@media (max-height: 340px) and (min-aspect-ratio: 1/1) { html { scroll-padding-top: 60px; } .stop h1, .stop h2 { font-size: 24px; } #games .nums { display: none; } .cards { --thumb: 42px; gap: 6px; margin-top: 8px; } .head { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .card, .card * { transition: none !important; } }
