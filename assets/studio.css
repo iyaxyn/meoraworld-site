@@ -229,7 +229,7 @@ a.game-tile { color: var(--on-dark); text-decoration: none; }
 .gp-feats h3 { font-size: 21px; font-weight: 750; letter-spacing: -0.02em; }
 .gp-feats p { margin-top: 8px; color: var(--ink-muted); font-size: 15px; line-height: 1.55; }
 
-.gp-gallery { padding-top: 0; }
+.gp-gallery + .section { padding-top: 0; }
 .gp-shots { display: flex; align-items: flex-start; gap: 14px; }
 .gp-shot { flex: var(--ar) 1 0; min-width: 0; margin: 0; }
 .gp-shot img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); background: var(--surface-soft); }
@@ -272,9 +272,9 @@ a.game-tile { color: var(--on-dark); text-decoration: none; }
 }
 @media (max-width: 640px) {
   .gp-cards { grid-template-columns: minmax(0, 1fr); }
-  .gp-shots { flex-direction: column; align-items: stretch; }
-  .gp-shot { flex: none; }
-  .gp-shot:last-child { max-width: 300px; }
+  .gp-shots { margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--gutter); scrollbar-width: none; }      /* кадры телефона листают пальцем вбок, край следующего виден */
+  .gp-shots::-webkit-scrollbar { display: none; }
+  .gp-shot { flex: 0 0 min(62vw, 260px); scroll-snap-align: start; }
   .gp-cta .btn { flex: 1 1 100%; }
   .feed-card.feat { flex-direction: column; }
   .feed-card.feat figure { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
