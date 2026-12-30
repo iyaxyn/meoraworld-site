@@ -1,0 +1,35 @@
+{
+  "game": "surfers",
+  "crazygames": {
+    "ads": false
+  },
+  "limits": {
+    "betweenEvery": 120000
+  },
+  "links": {
+    "privacy": {
+      "en": "https://meoraworld.com/en/games/loopy-surfers/privacy/",
+      "ru": "https://meoraworld.com/ru/games/loopy-surfers/privacy/"
+    },
+    "support": {
+      "en": "https://meoraworld.com/en/games/loopy-surfers/support/",
+      "ru": "https://meoraworld.com/ru/games/loopy-surfers/support/"
+    }
+  },
+  "appStore": "6851305519",
+  "mail": "hello@meowgli.app",
+  "awards": [
+    "com.meora.surfers.award.first",
+    "com.meora.surfers.award.club",
+    "com.meora.surfers.award.planet",
+    "com.meora.surfers.award.rivals50",
+    "com.meora.surfers.award.gifts7",
+    "com.meora.surfers.award.cube",
+    "com.meora.surfers.award.cup",
+    "com.meora.surfers.award.giant",
+    "com.meora.surfers.award.club15",
+    "com.meora.surfers.award.pyramid",
+    "com.meora.surfers.award.crown",
+    "com.meora.surfers.award.planets10"
+  ]
+}
