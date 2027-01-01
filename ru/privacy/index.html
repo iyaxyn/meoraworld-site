@@ -10,7 +10,7 @@ try { return +(now && field ? field.split('.').reduce((o, k) => o[k], JSON.parse
 };
 try {
 const kept = JSON.parse(decodeURIComponent(bag)), old = k => typeof kept[k] === 'string' ? kept[k] : null, own = k => localStorage.getItem(k);
-for (const game of [["meowgli-dash-1", "rec", []], ["meora.trains.0.1", "done.length", []], ["meora.surfers.save", "s.best", ["surf.best", "surf.mute", "surf.calm", "surf.follow", "surf.dives", "surf.taught", "surf.selfs", "surf.boards", "surf.voyage", "surf.shop", "surf.daily", "surf.goals", "surf.ads", "surf.told"]], ["mp_best", "", []]]) if (best(old, game) > best(own, game)) for (const k of [game[0], ...game[2]]) {
+for (const game of [["meowgli-dash-1", "rec", []], ["meora.trains.0.1", "done.length", []], ["meora.tractors.save", "", []], ["meora.surfers.save", "s.best", ["surf.best", "surf.mute", "surf.calm", "surf.follow", "surf.dives", "surf.taught", "surf.selfs", "surf.boards", "surf.voyage", "surf.shop", "surf.daily", "surf.goals", "surf.ads", "surf.told"]], ["mp_best", "", []]]) if (best(old, game) > best(own, game)) for (const k of [game[0], ...game[2]]) {
 if (own(k) !== null) localStorage.setItem(k + '.before', own(k)); // своё не стираем насовсем: вдруг в нём было больше
 old(k) === null ? localStorage.removeItem(k) : localStorage.setItem(k, old(k));
 }

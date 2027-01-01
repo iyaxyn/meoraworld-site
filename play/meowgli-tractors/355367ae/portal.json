@@ -1,0 +1,35 @@
+{
+  "game": "tractors",
+  "crazygames": {
+    "ads": false
+  },
+  "limits": {
+    "betweenEvery": 120000
+  },
+  "links": {
+    "privacy": {
+      "en": "https://meoraworld.com/en/games/meowgli-tractors/privacy/",
+      "ru": "https://meoraworld.com/ru/games/meowgli-tractors/privacy/"
+    },
+    "support": {
+      "en": "https://meoraworld.com/en/games/meowgli-tractors/support/",
+      "ru": "https://meoraworld.com/ru/games/meowgli-tractors/support/"
+    }
+  },
+  "awards": [
+    "com.meora.tractors.award.first",
+    "com.meora.tractors.award.tractor",
+    "com.meora.tractors.award.field",
+    "com.meora.tractors.award.crown",
+    "com.meora.tractors.award.yard8",
+    "com.meora.tractors.award.rivals50",
+    "com.meora.tractors.award.fields10",
+    "com.meora.tractors.award.gifts7",
+    "com.meora.tractors.award.tractors5",
+    "com.meora.tractors.award.cup",
+    "com.meora.tractors.award.yard16",
+    "com.meora.tractors.award.yard24"
+  ],
+  "appStore": "6852411618",
+  "mail": "hello@meowgli.app"
+}
