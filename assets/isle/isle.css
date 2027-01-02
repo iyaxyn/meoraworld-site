@@ -160,3 +160,38 @@ body.isle { background: var(--obsidian); color: var(--on-dark); overflow-x: clip
 @media (max-width: 359px) and (max-height: 600px) { html { scroll-padding-top: calc(39svh + 22px); } body.isle { --top: 39svh; } #games .nums { display: none; } .cards { margin-top: 10px; } }
 @media (max-height: 340px) and (min-aspect-ratio: 1/1) { html { scroll-padding-top: 60px; } .stop h1, .stop h2 { font-size: 24px; } #games .nums { display: none; } .cards { --thumb: 42px; gap: 6px; margin-top: 8px; } .head { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { .card, .card * { transition: none !important; } }
+
+/* Свайп листает только вбок, вертикаль остаётся браузеру. */
+.stage, .cards { touch-action: pan-y pinch-zoom; }
+.cards { user-select: none; }
+.feature { pointer-events:none; }
+.feature { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#0a0a0d; opacity:0; transition:opacity .4s; }
+.feature.shown { opacity:1; }
+.arrows { display:none; }
+@media (hover:hover) and (min-width:761px) and (min-aspect-ratio:1/1) {
+  #games .text { position:relative; }
+  .arrows { position:absolute; right:0; top:-11px; display:flex; gap:5px; }
+  .arrows button { pointer-events:auto; display:grid;place-items:center; width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark-strong);background:#212128;color:white;cursor:pointer; }
+  .arrows button:hover { color:#ffcb69; background:#32323c; }
+  .arrows button:before { content:''; width:10px;height:10px;border:solid;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg); }
+  .arrows button:first-child { transform:rotate(180deg); }
+  #games .status { margin-right:96px; }
+  .arrows.long-list { position:fixed; display:none; top:18px; right:var(--pad); }
+  #games.here .arrows.long-list { display:flex; }
+}
+@media (prefers-reduced-motion:reduce) { .feature,.still img { transition:none; } }
+@media (max-width:359px) and (max-height:600px) {
+  .stage::after { background:linear-gradient(0deg,transparent 0,#0a0a0d 18px,transparent 68px); }
+}
+/* Сохраняем три раздела и вход даже на самом узком телефоне. */
+@media (max-width:359px) {
+  .isle .pill-nav.three { gap:2px; padding-left:7px; }
+  .isle .three .owner-entry { display:inline-flex; }
+  .isle .three .nav-links a { font-size:13px; padding-inline:6px; }
+}
+@media (min-height:601px) and (max-height:700px) and (max-width:480px) {
+  html { scroll-padding-top:calc(43svh + 26px); }
+  body.isle { --top:43svh; }
+  .cards { --thumb:46px; --sub:4px; gap:6px; margin-top:9px; }
+  .head { font-size:18px; min-height:44px; }
+}
